@@ -1,0 +1,82 @@
+<odoo>
+    <data>
+
+        <!-- list view -->
+        <record id="view_appointment_list" model="ir.ui.view">
+            <field name="name">appointment.list</field>
+            <field name="model">patient.appointment</field>
+            <field name="arch" type="xml">
+                <list string="Patients">
+                    <field name="patient_id" />
+                    <field name="appointment_date"/>
+                    <field name="note"/>
+                </list>
+            </field>
+        </record>
+
+        <!-- form view -->
+        <record id="view_appointment_form" model="ir.ui.view">
+            <field name="name">appointment.form</field>
+            <field name="model">patient.appointment</field>
+            <field name="arch" type="xml">
+                <form string="Patients">
+                    <header>
+                        <!-- Primary button -->
+                        <button name="action_confirm" string="Confirm" type="object" class="btn-primary" invisible="state != 'draft'"/>
+                        <button name="action_done" string="Done" type="object" class="btn-primary" invisible="state != 'confirmed'"/>
+
+                        <!-- Normal button -->
+                        <button name="action_cancel" string="Cancel" type="object" class="btn-danger"/>
+
+                        <!-- statusbar -->
+                        <field name="state" widget="statusbar" statusbar_visible="draft,confirmed,done"/>
+                    </header>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="ref"></field>
+                                <field name="patient_id" />
+                                <field name="dob"></field>
+                                <field name="appointment_date" />
+                            </group>
+                            <group>
+                                <field name="note" />
+                                <field name="tags" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                                <field name="total_quantity"/>
+                                <field name="create_uid"/>
+                            </group>
+                        </group>
+
+                        <notebook>
+                            <page name="appointment_line" string="Lines">
+                                <!-- ✅ Must match model field name -->
+                                <field name="appointment_line_id">
+                                    <list editable="bottom">
+                                        <field name="product_id"/>
+                                        <field name="appointment_id"/>
+                                        <field name="qty"/>
+                                    </list>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+
+                    <!-- 👇 CHATTER -->
+                    <chatter />
+                </form>
+            </field>
+        </record>
+
+        <!-- Window Action -->
+        <record id="appointment_action" model="ir.actions.act_window">
+            <field name="name">Appointment Action</field>
+            <field name="res_model">patient.appointment</field>
+            <field name="view_mode">list,form</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Create your first Book!
+                </p>
+            </field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,27 @@
+<odoo>
+    <data>
+
+        <!-- list view -->
+        <record id="patient_tag_view_list" model="ir.ui.view">
+            <field name="name">patient.tag.view.list</field>
+            <field name="model">patient.tag</field>
+            <field name="arch" type="xml">
+                <list string="Patients">
+                    <field name="name" />
+                </list>
+            </field>
+        </record>
+
+        <!-- Window Action -->
+        <record id="patient_tag_action" model="ir.actions.act_window">
+            <field name="name">Patient Tags</field>
+            <field name="res_model">patient.tag</field>
+            <field name="view_mode">list,form</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Create your first Book!
+                </p>
+            </field>
+        </record>
+    </data>
+</odoo>

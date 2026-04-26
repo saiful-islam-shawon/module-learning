@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- creating privilege -->
+        <record id="privilege_hospital_management" model="res.groups.privilege">
+            <field name="name">Hospital Management</field>
+            <field name="sequence">10</field>
+        </record>
+
+        <!-- creating group -->
+        <record id="group_hospital_receptionist" model="res.groups">
+            <field name="name">Receptionist</field>
+            <field name="privilege_id" ref="privilege_hospital_management"/>
+            <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        </record>
+
+        <!-- creating group -->
+        <record id="group_hospital_doctor" model="res.groups">
+            <field name="name">Doctor</field>
+            <field name="privilege_id" ref="privilege_hospital_management"/>
+            <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        </record>
+
+        <record id="appointment_rule" model="ir.rule">
+            <field name="name">Project: See Own Records</field>
+            <field name="model_id" ref="module_learning.model_patient_appointment"/>
+            <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+            <field name="domain_force">[('create_uid', '=', user.id)]</field>
+        </record>
+
+    </data>
+</odoo>

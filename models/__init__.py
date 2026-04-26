@@ -1,0 +1,1 @@
+from . import patient, appointment, patient_tag, account_move

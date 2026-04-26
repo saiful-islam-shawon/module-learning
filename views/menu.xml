@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <menuitem id="menu_hospital_root" name="HMS" web_icon="module_learning,static/description/icon.png"></menuitem>
+    <menuitem id="menu_front_desk" name="front desk" parent="menu_hospital_root"></menuitem>
+    <menuitem id="menu_patients" name="patients" parent="menu_front_desk" action="action_hospital_patient"></menuitem>
+    <menuitem id="menu_all_patient" name="All patient" parent="menu_front_desk" action="action_all_hospital_patient"></menuitem>
+    <menuitem id="hospital_appointment_line_view" name="All Appointment lines" parent="menu_front_desk" action="hospital_appointment_line_action"></menuitem>
+
+    <menuitem id="appointment_menu" name="Appointments" parent="menu_hospital_root"></menuitem>
+    <menuitem id="all_appointment_menu" name="All Appointment" parent="appointment_menu" action="appointment_action"></menuitem>
+    <menuitem id="patient_tag_menu" name="Patient Tags" parent="appointment_menu" action="patient_tag_action"></menuitem>
+
+    <menuitem id="billing_menu" name="Billing" parent="menu_hospital_root"></menuitem>
+    <menuitem id="invoice_menu" name="Invoice" parent="billing_menu" action="account.action_move_out_invoice"></menuitem>
+    <menuitem id="payment_menu" name="Payments" parent="billing_menu" action="account.action_account_payments"></menuitem>
+
+</odoo>

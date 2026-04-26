@@ -1,0 +1,50 @@
+<odoo>
+    <data>
+
+        <!-- list view -->
+        <record id="hospital_appointment_line_view_list" model="ir.ui.view">
+            <field name="name">hospital.appointment.line.view.list</field>
+            <field name="model">hospital.appointment.line</field>
+            <field name="arch" type="xml">
+                <list string="Hospital Appointment Line">
+                    <field name="product_id" />
+                    <field name="appointment_id" />
+                    <field name="qty" />
+                </list>
+            </field>
+        </record>
+
+        <!-- form view -->
+        <record id="hospital_appointment_line_view_form" model="ir.ui.view">
+            <field name="name">hospital.appointment.line.view.list</field>
+            <field name="model">hospital.appointment.line</field>
+            <field name="arch" type="xml">
+                <form string="Patients">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="product_id" />
+                                <field name="appointment_id" />
+                            </group>
+                            <group>
+                                <field name="qty" />
+                            </group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+        
+        <!-- Window Action -->
+        <record id="hospital_appointment_line_action" model="ir.actions.act_window">
+            <field name="name">Hospital Appointment Lines</field>
+            <field name="res_model">hospital.appointment.line</field>
+            <field name="view_mode">list,form</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Create your first Book!
+                </p>
+            </field>
+        </record>
+    </data>
+</odoo>

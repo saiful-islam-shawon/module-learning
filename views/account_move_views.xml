@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="account_move_view_form" model="ir.ui.view">
+        <field name="name">account.move.view.form</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form" />  <!-- Reference to parent view -->
+        <field name="arch" type="xml">
+
+            <!-- Target by xpath -->
+            <xpath expr="//field[@name='invoice_date']" position="after">
+                <field name="appointment_id" />
+            </xpath>
+
+            <!-- Target by xpath -->
+            <xpath expr="//field[@name='auto_post']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+
+        </field>
+    </record>
+
+    <record id="account_move_view_list" model="ir.ui.view">
+        <field name="name">account.move.view.list</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_out_invoice_tree" />  <!-- Reference to parent view -->
+        <field name="arch" type="xml">
+
+            <!-- Target by xpath -->
+            <xpath expr="//field[@name='invoice_partner_display_name']" position="after">
+                <field name="appointment_id" />
+            </xpath>
+
+        </field>
+    </record>
+
+</odoo>
